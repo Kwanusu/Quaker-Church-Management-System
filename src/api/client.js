@@ -51,7 +51,7 @@ let refreshing = null
 let onAuthLost = () => {}
 export function setAuthLostHandler(fn) { onAuthLost = fn }
 
-async function refreshAccess() {
+export async function refreshAccess() {
   const refresh = tokens.refresh
   if (!refresh) return false
   refreshing ??= fetch(`${API_URL}/api/v1/auth/refresh/`, {
@@ -60,11 +60,18 @@ async function refreshAccess() {
     body: JSON.stringify({ refresh }),
   })
     .then(async (res) => {
-      if (!res.ok) return false
-      tokens.save(await res.json())
+      if (tokens.refresh !== refresh) throw new ApiError(409, 'Session changed. Please retry.')
+      if (res.status === 401 || res.status === 403) return false
+      if (!res.ok) throw new ApiError(res.status, 'Session renewal unavailable. Please retry.')
+      const next = await res.json()
+      if (tokens.refresh !== refresh) throw new ApiError(409, 'Session changed. Please retry.')
+      tokens.save(next)
       return true
     })
-    .catch(() => false)
+    .catch((err) => {
+      if (err instanceof ApiError) throw err
+      throw new ApiError(0, 'Cannot renew your session. Please check your connection.')
+    })
     .finally(() => { refreshing = null })
   return refreshing
 }
@@ -94,7 +101,10 @@ export async function api(path, { method = 'GET', body, auth = true, signal, ret
   }
 
   if (res.status === 204 || res.status === 205) return null
-  const data = await res.json().catch(() => null)
+  const data = await res.json().catch(() => {
+    if (res.ok) throw new ApiError(res.status, 'Unexpected server response. Please check the API configuration.')
+    return null
+  })
   if (!res.ok) {
     if (res.status === 429) throw new ApiError(429, 'Too many requests. Please wait a little and try again.')
     throw new ApiError(res.status, data)

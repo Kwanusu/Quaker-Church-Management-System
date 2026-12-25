@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, tokens } from '../api/client'
+import { api, tokens, refreshAccess } from '../api/client'
+import { openSocket } from '../api/socket'
 import { ErrorState, Loading } from '../components/States'
 import { wsUrl } from '../config'
 import { formatTimeRange, isLive } from '../format'
@@ -146,7 +147,7 @@ function useBroadcast({ churchSlug, stream, onChange }) {
     setMessage('Connecting to the server…')
     setSeconds(0)
     setKbps(0)
-    const socket = new WebSocket(wsUrl(`/ws/stream/${churchSlug}/?token=${encodeURIComponent(tokens.access || '')}`))
+    const socket = openSocket(wsUrl(`/ws/stream/${churchSlug}/`), tokens, refreshAccess)
     socket.binaryType = 'arraybuffer'
     ws.current = socket
 

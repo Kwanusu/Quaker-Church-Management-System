@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { api, tokens } from '../api/client'
+import { api, tokens, refreshAccess } from '../api/client'
+import { openSocket } from '../api/socket'
 import { useAuth } from '../auth/AuthContext'
 import { ErrorState, Loading } from '../components/States'
 import { wsUrl } from '../config'
@@ -45,12 +46,19 @@ function useRoom(churchSlug, room) {
     }).catch(() => {})
 
     const connect = () => {
-      socket = new WebSocket(wsUrl(`/ws/chat/${churchSlug}/${room}/?token=${encodeURIComponent(tokens.access || '')}`))
+      socket = openSocket(wsUrl(`/ws/chat/${churchSlug}/${room}/`), tokens, refreshAccess)
       socketRef.current = socket
-      socket.onopen = () => { retries = 0; setStatus('open'); setNotice(''); loadHistory() }
       socket.onmessage = (e) => {
         let data
         try { data = JSON.parse(e.data) } catch { return }
+        if (data.type === 'authenticated') {
+          retries = 0
+          refreshedOnce = false
+          setStatus('open')
+          setNotice('')
+          loadHistory()
+          return
+        }
         if (data.error) { setNotice(data.error); return }
         if (data.event_type === 'message') setMessages((m) => merge(m, [data]))
       }
@@ -87,7 +95,7 @@ function useRoom(churchSlug, room) {
 
   const send = (message) => {
     const s = socketRef.current
-    if (s?.readyState === WebSocket.OPEN) { s.send(JSON.stringify({ message })); return true }
+    if (status === 'open' && s?.readyState === WebSocket.OPEN) { s.send(JSON.stringify({ message })); return true }
     return false
   }
 
