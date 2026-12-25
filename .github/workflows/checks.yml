@@ -1,0 +1,22 @@
+name: Frontend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - if: github.ref == 'refs/heads/prod' || github.base_ref == 'prod'
+        run: node release.mjs
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_TENANT_BASE_DOMAIN: ${{ vars.VITE_TENANT_BASE_DOMAIN }}

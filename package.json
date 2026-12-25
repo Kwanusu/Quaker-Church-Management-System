@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:release": "node release.mjs && npm run build",
+    "test": "node --test",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:dry": "npm run build && wrangler deploy --dry-run"
+    "deploy": "npm run build:release && wrangler deploy",
+    "deploy:dry": "npm run build:release && wrangler deploy --dry-run"
   },
   "dependencies": {
     "lucide-react": "^1.61.0",

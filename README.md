@@ -33,8 +33,10 @@ Vite proxies `/api` and `/ws` to the backend, so no CORS setup is needed in deve
 ## Build for production
 
 ```bash
-VITE_API_URL=https://api.your-meeting.org npm run build   # output in dist/
+VITE_API_URL=https://api.your-meeting.org VITE_TENANT_BASE_DOMAIN=your-meeting.org npm run build:release
 ```
+
+Replace the example domain throughout `wrangler.jsonc` before running the release build. Keep JSON comments on separate lines. Use `npm run build` for a local compilation check.
 
 Serve `dist/` as a static site with a fallback to `index.html` (for client-side routes).
 Also add the site's domain to the backend's `CORS_ALLOWED_ORIGINS` and `DJANGO_ALLOWED_HOSTS`.
