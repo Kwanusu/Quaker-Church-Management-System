@@ -3,6 +3,32 @@
 React + Vite website for the Quaker meeting, built on the Django API in `../../backend`.
 Theme: the logo's blue (#1E4167), white and gold. Logo files are in `src/assets/` (`logo-mark.png`, `logo-full.webp`) and `public/` (favicon, app icon, social-share image).
 
+## Design tokens
+
+Edit [src/tokens.css](src/tokens.css) to restyle the site. Vite loads this file once through
+`src/index.css`. Edit an existing declaration inside `:root` and save to see the result during development.
+
+| Change | Tokens to edit |
+|---|---|
+| Main brand, browser toolbar and navigation | `--brand`, or just `--nav-bg` for navigation |
+| Actions, headings and accents | `--action`, `--action-hover`, `--heading`, `--accent` |
+| Page, panels and text | `--paper`, `--surface`, `--ink`, `--muted`, `--border` |
+| Typography | `--font-base`, `--font-sans`, `--font-serif`, `--text-h1`, `--text-h2` |
+| Layout and density | `--max`, `--gutter`, `--space-unit`, `--grid-gap`, `--section-padding` |
+| Sidebar and mobile navigation | `--sidebar-width`, `--sidebar-collapsed`, `--drawer-width`, `--mobilebar-height` |
+| Primary buttons | `--button-bg`, `--button-hover`, `--button-text`, `--button-radius`, `--button-padding` |
+| Cards and forms | `--card-bg`, `--card-radius`, `--card-shadow`, `--field-bg`, `--field-radius`, `--form-gap` |
+| Bible and hymnal | `--bible-size`, `--bible-leading`, `--lyrics-size`, `--lyrics-leading` |
+| Chat and avatars | `--chat-mine-bg`, `--chat-received-bg`, `--chat-panel-height`, `--avatar-1` through `--avatar-7` |
+
+For example, changing `--lyrics-size` to `var(--type-130)` enlarges hymn lyrics independently of the
+Bible. Changing `--font-base` scales both. The spacing suffix gives the default pixel size at a
+2px unit. Responsive breakpoints stay in the stylesheets, and external font files load in `index.html`.
+
+When adding a feature, reuse semantic tokens in its styles. For a feature-specific setting, add an
+alias in the feature section of the token file. Keep local state such as the collapsed sidebar in the
+component stylesheet. Run `npm test` to check references and cycles, then check contrast and mobile layout.
+
 ## Pages
 
 | Page | Who | API used |

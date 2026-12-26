@@ -1,3 +1,4 @@
+import PasswordInput from '../components/PasswordInput'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
@@ -82,7 +83,7 @@ export default function Login() {
                 <label htmlFor="password">Password</label>
                 <Link to="/forgot-password" className="field__aside">Forgot password?</Link>
               </span>
-              <input id="password" name="password" type="password" autoComplete="current-password" required />
+              <PasswordInput id="password" name="password" autoComplete="current-password" required />
               <span className="error-msg">Please enter your password.</span>
             </div>
             <button className="btn" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>

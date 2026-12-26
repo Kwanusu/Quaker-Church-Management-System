@@ -1,3 +1,5 @@
+import { PasswordRules } from './AuthPages'
+import PasswordInput from '../components/PasswordInput'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
@@ -20,6 +22,7 @@ export default function AcceptInvite() {
   const [busy, setBusy] = useState(false)
 
   async function accept(body = {}) {
+    if (busy) return
     setBusy(true)
     setErrors(null)
     try {
@@ -89,10 +92,12 @@ export default function AcceptInvite() {
         <div className="field">
           <label htmlFor="i-last">Last name</label>
           <input id="i-last" name="last_name" autoComplete="family-name" />
+          {fieldError('last_name')}
         </div>
         <div className="field form__wide">
           <label htmlFor="i-pass">Choose a password</label>
-          <input id="i-pass" name="password" type="password" required minLength={8} autoComplete="new-password" placeholder="At least 8 characters" />
+          <PasswordInput id="i-pass" name="password" required minLength={8} autoComplete="new-password" placeholder="At least 8 characters" />
+          <PasswordRules />
           {fieldError('password')}
         </div>
         <button className="btn form__wide" disabled={busy}>{busy ? 'Setting up…' : 'Create account and set up my church'}</button>

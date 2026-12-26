@@ -1,0 +1,251 @@
+/* =========================================================================
+   Friends Church theme — logo blue, white and gold
+   Gold is used for accents, rules and on-blue text; body text on white stays
+   navy/ink so it keeps WCAG AA contrast (gold-on-white does not).
+   ========================================================================= */
+:root {
+  /* Brand palette. The browser theme also follows --brand. */
+  --brand: #1e4167;
+  --navy-950: #0d2239;
+  --navy-900: var(--brand);
+  --blue-800: #19385a;
+  --blue-700: #2a5a8c;
+  --blue-600: #346aa3;
+  --blue-100: #dce6f2;
+  --blue-50: #eef3f9;
+
+  --gold-600: #8a6a10;   /* gold text on white (AA) */
+  --gold-500: #c9a227;   /* accents, borders, on-navy text */
+  --gold-300: #e6c96b;
+  --gold-100: #f8f0d6;
+
+  --white: #ffffff;
+  --paper: #f7f9fc;
+  --ink: #16202f;
+  --muted: #566176;
+  --border: #dce3ee;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --success: #1e7a46;
+  --success-bg: #e7f5ec;
+
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(30 65 103 / 0.06), 0 1px 3px rgb(30 65 103 / 0.08);
+  --shadow: 0 8px 24px -8px rgb(30 65 103 / 0.2), 0 2px 6px rgb(30 65 103 / 0.06);
+  --max: 1160px;
+  --gutter: clamp(16px, 4vw, 32px);
+
+  /* Status, media and overlays */
+  --black: #000;
+  --draft-bg: #f1f1f1;
+  --draft-text: #555;
+  --draft-border: #ddd;
+  --danger-border: #f3c2bd;
+  --success-border: #b9e0c7;
+  --skeleton-highlight: #f6f9fd;
+  --studio-offline: #9aa5b5;
+  --studio-preview: #0b1420;
+  --studio-meter: #2e9e5b;
+  --live-hover: #8f1e18;
+  --danger-hover: #8f1d17;
+  --focus-halo: rgb(47 99 176 / .18);
+  --hero-blue-glow: rgb(47 99 176 / .55);
+  --hero-gold-glow: rgb(201 162 39 / .22);
+  --backdrop: rgb(13 34 57 / .55);
+  --video-backdrop: rgb(13 34 57 / .78);
+  --dialog-shadow-color: rgb(13 34 57 / .35);
+  --drawer-shadow-color: rgb(0 0 0 / .35);
+  --video-shadow-color: rgb(0 0 0 / .5);
+
+  /* White overlays on dark backgrounds */
+  --white-7: rgb(255 255 255 / .07);
+  --white-10: rgb(255 255 255 / .1);
+  --white-12: rgb(255 255 255 / .12);
+  --white-14: rgb(255 255 255 / .14);
+  --white-18: rgb(255 255 255 / .18);
+  --white-35: rgb(255 255 255 / .35);
+  --white-55: rgb(255 255 255 / .55);
+  --white-65: rgb(255 255 255 / .65);
+  --white-70: rgb(255 255 255 / .7);
+  --white-75: rgb(255 255 255 / .75);
+  --white-78: rgb(255 255 255 / .78);
+  --white-80: rgb(255 255 255 / .8);
+  --white-85: rgb(255 255 255 / .85);
+  --white-86: rgb(255 255 255 / .86);
+  --white-90: rgb(255 255 255 / .9);
+
+  /* Avatar initials */
+  --avatar-1: #1d4e89;
+  --avatar-2: var(--blue-700);
+  --avatar-3: var(--navy-950);
+  --avatar-4: #7a5d00;
+  --avatar-5: #2f6f5e;
+  --avatar-6: #6a3d7c;
+  --avatar-7: #8a3b2e;
+
+  /* Semantic colors */
+  --surface: var(--white);
+  --heading: var(--navy-900);
+  --action: var(--blue-700);
+  --action-hover: var(--blue-800);
+  --accent: var(--gold-500);
+  --focus: var(--blue-600);
+  --on-brand: var(--white);
+  --selected-bg: var(--navy-900);
+
+  /* Typography */
+  --font-base: 17px;
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
+  --leading-reading: 1.8;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --text-h1: clamp(2rem, 4.5vw, 3.1rem);
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-quote: clamp(1.2rem, 2.2vw, 1.5rem);
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Type scale, expressed as percentages of the root font size */
+  --type-68: .68rem;
+  --type-75: .75rem;
+  --type-78: .78rem;
+  --type-80: .8rem;
+  --type-82: .82rem;
+  --type-85: .85rem;
+  --type-88: .88rem;
+  --type-90: .9rem;
+  --type-92: .92rem;
+  --type-93: .93rem;
+  --type-95: .95rem;
+  --type-97: .97rem;
+  --type-100: 1rem;
+  --type-105: 1.05rem;
+  --type-108: 1.08rem;
+  --type-110: 1.1rem;
+  --type-115: 1.15rem;
+  --type-118: 1.18rem;
+  --type-120: 1.2rem;
+  --type-125: 1.25rem;
+  --type-130: 1.3rem;
+  --type-135: 1.35rem;
+  --type-150: 1.5rem;
+  --type-160: 1.6rem;
+  --type-180: 1.8rem;
+  --type-190: 1.9rem;
+  --type-200: 2rem;
+
+  /* Spacing. The suffix is the default pixel value. Change the unit to adjust density. */
+  --space-unit: 2px;
+  --space-2: calc(var(--space-unit) * 1);
+  --space-4: calc(var(--space-unit) * 2);
+  --space-6: calc(var(--space-unit) * 3);
+  --space-8: calc(var(--space-unit) * 4);
+  --space-10: calc(var(--space-unit) * 5);
+  --space-12: calc(var(--space-unit) * 6);
+  --space-14: calc(var(--space-unit) * 7);
+  --space-16: calc(var(--space-unit) * 8);
+  --space-18: calc(var(--space-unit) * 9);
+  --space-20: calc(var(--space-unit) * 10);
+  --space-22: calc(var(--space-unit) * 11);
+  --space-24: calc(var(--space-unit) * 12);
+  --space-26: calc(var(--space-unit) * 13);
+  --space-28: calc(var(--space-unit) * 14);
+  --space-32: calc(var(--space-unit) * 16);
+  --space-40: calc(var(--space-unit) * 20);
+  --space-44: calc(var(--space-unit) * 22);
+  --space-48: calc(var(--space-unit) * 24);
+
+  /* Shape */
+  --radius-xxs: 3px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-panel: 12px;
+  --radius-bubble: 14px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Motion */
+  --duration-meter: .08s;
+  --duration-press: .1s;
+  --duration-fast: .15s;
+  --duration-modal: .18s;
+  --duration-normal: .2s;
+  --duration-drawer: .22s;
+  --duration-slow: .3s;
+  --duration-spin: .8s;
+  --duration-pulse: 1s;
+  --duration-shimmer: 1.4s;
+
+  /* Stacking order */
+  --layer-content: 1;
+  --layer-mobilebar: 40;
+  --layer-backdrop: 55;
+  --layer-sidebar: 60;
+  --layer-skip: 100;
+  --layer-toast: 200;
+
+  /* Page layout and navigation */
+  --sidebar-width: 264px;
+  --sidebar-collapsed: 76px;
+  --drawer-width: min(300px, 86vw);
+  --mobilebar-height: 56px;
+  --nav-bg: var(--brand);
+  --nav-text: var(--white-86);
+  --nav-highlight: var(--gold-300);
+  --footer-bg: var(--navy-950);
+  --hero-start: var(--navy-950);
+  --hero-end: var(--brand);
+  --hero-padding: clamp(56px, 10vw, 120px);
+  --page-hero-padding: clamp(40px, 7vw, 72px);
+  --section-padding: clamp(40px, 7vw, 80px);
+  --live-padding: clamp(28px, 5vw, 48px);
+
+  /* Common components */
+  --control-height: 44px;
+  --button-height: var(--control-height);
+  --button-height-sm: 36px;
+  --button-padding: var(--space-10) var(--space-20);
+  --button-radius: var(--radius-pill);
+  --button-bg: var(--action);
+  --button-hover: var(--action-hover);
+  --button-text: var(--on-brand);
+  --button-weight: var(--weight-semibold);
+  --field-height: var(--control-height);
+  --field-padding: var(--space-10) var(--space-14);
+  --field-radius: var(--radius);
+  --field-bg: var(--surface);
+  --field-border: var(--border);
+  --field-ring: 0 0 0 3px var(--focus-halo);
+  --form-gap: var(--space-18);
+  --card-bg: var(--surface);
+  --card-radius: var(--radius-lg);
+  --card-padding: clamp(18px, 3vw, 28px);
+  --card-shadow: var(--shadow-sm);
+  --grid-gap: var(--space-20);
+  --shadow-dialog: 0 24px 60px var(--dialog-shadow-color);
+  --shadow-drawer: 0 0 40px var(--drawer-shadow-color);
+  --shadow-video: 0 30px 80px var(--video-shadow-color);
+
+  /* Feature overrides */
+  --bible-font: var(--font-serif);
+  --bible-size: var(--type-118);
+  --bible-leading: 1.9;
+  --verse-number-size: .7rem;
+  --login-width: 440px;
+  --login-width-wide: 680px;
+  --chat-panel-height: min(70svh, 640px);
+  --event-padding: var(--space-20);
+  --church-card-padding: var(--space-18);
+  --studio-live-duration: 1.4s;
+  --chat-mine-bg: var(--selected-bg);
+  --chat-received-bg: var(--blue-50);
+  --lyrics-size: var(--type-115);
+  --lyrics-font: var(--font-serif);
+  --lyrics-leading: var(--leading-reading);
+  --query-padding: clamp(24px, 4vw, 36px);
+}

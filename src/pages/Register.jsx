@@ -1,3 +1,4 @@
+import PasswordInput from '../components/PasswordInput'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
@@ -78,7 +79,7 @@ export default function Register() {
             </div>
             <div className="field">
               <label htmlFor="password">Password</label>
-              <input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} placeholder="At least 8 characters" />
+              <PasswordInput id="password" name="password" autoComplete="new-password" required minLength={8} placeholder="At least 8 characters" />
               <span className="error-msg">Use at least 8 characters.</span>
               {fieldError('password')}
               {fieldError('non_field_errors')}

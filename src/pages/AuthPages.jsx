@@ -1,3 +1,4 @@
+import PasswordInput from '../components/PasswordInput'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
@@ -109,12 +110,12 @@ export function ResetPassword() {
         <div className="field">
           <label htmlFor="new_password">New password</label>
           <PasswordRules />
-          <input id="new_password" name="new_password" type="password" autoComplete="new-password" required minLength={8} autoFocus />
+          <PasswordInput id="new_password" name="new_password" autoComplete="new-password" required minLength={8} autoFocus />
           <span className="error-msg">Use at least 8 characters.</span>
         </div>
         <div className="field">
           <label htmlFor="confirm">Type it again</label>
-          <input id="confirm" name="confirm" type="password" autoComplete="new-password" required minLength={8} />
+          <PasswordInput id="confirm" name="confirm" autoComplete="new-password" required minLength={8} />
         </div>
         <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}</button>
       </form>

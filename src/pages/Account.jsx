@@ -1,3 +1,4 @@
+import PasswordInput from '../components/PasswordInput'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
@@ -193,20 +194,20 @@ function PasswordForm() {
       {!setting && (
         <div className="field">
           <label htmlFor="p-current">Current password</label>
-          <input id="p-current" name="current_password" type="password" autoComplete="current-password" required />
+          <PasswordInput id="p-current" name="current_password" autoComplete="current-password" required />
           <span className="error-msg">Enter your current password.</span>
         </div>
       )}
       <div className="form-grid">
         <div className="field">
           <label htmlFor="p-new">New password</label>
-          <input id="p-new" name="new_password" type="password" autoComplete="new-password" required minLength={8} />
+          <PasswordInput id="p-new" name="new_password" autoComplete="new-password" required minLength={8} />
           <PasswordRules />
           <span className="error-msg">Use at least 8 characters.</span>
         </div>
         <div className="field">
           <label htmlFor="p-confirm">Type it again</label>
-          <input id="p-confirm" name="confirm" type="password" autoComplete="new-password" required minLength={8} />
+          <PasswordInput id="p-confirm" name="confirm" autoComplete="new-password" required minLength={8} />
         </div>
       </div>
       <div className="manage__actions">

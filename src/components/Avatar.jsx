@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { mediaUrl } from '../config'
 
 // Calm colours from the site's palette; a person always gets the same one.
-const TONES = ['#1d4e89', '#2a5a8c', '#0d2239', '#7a5d00', '#2f6f5e', '#6a3d7c', '#8a3b2e']
+const TONES = ['var(--avatar-1)', 'var(--avatar-2)', 'var(--avatar-3)', 'var(--avatar-4)', 'var(--avatar-5)', 'var(--avatar-6)', 'var(--avatar-7)']
 
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
 
