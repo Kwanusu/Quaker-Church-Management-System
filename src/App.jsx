@@ -98,6 +98,8 @@ export default function App() {
                 {/* Platform: directory, Bible, accounts, onboarding */}
                 <Route element={<PlatformLayout />}>
                   <Route index element={<PlatformHome />} />
+                  <Route path="hymnal" element={<Hymnal />} />
+                  <Route path="hymnal/:id" element={<SongDetail />} />
                   <Route path="bible" element={<Bible />} />
                   <Route path="bible/:book/:chapter" element={<Bible />} />
                   <Route path="login" element={<Login />} />

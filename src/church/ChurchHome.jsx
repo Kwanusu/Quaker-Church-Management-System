@@ -12,7 +12,7 @@ import JoinButton from './JoinButton'
 
 function WeeklyQuery() {
   const { api: path } = useChurch()
-  const { data, error, loading } = useApi(path('/queries/active/'), { auth: false })
+  const { data, error, loading } = useApi(path('/queries/active/'))
   if (loading) return <div className="query-card skeleton" style={{ minHeight: 220 }} />
   if (error && error.status !== 404) return <div className="query-card"><p>{error.message}</p></div>
   return (
@@ -71,7 +71,7 @@ function LiveNow({ events }) {
 
 export default function ChurchHome() {
   const { church, api: path, base, role, isMember, reload: reloadChurch } = useChurch()
-  const { data: events, error, loading, reload } = useApi(path('/schedules/upcoming/'), { auth: false })
+  const { data: events, error, loading, reload } = useApi(path('/schedules/upcoming/'))
   const [watching, setWatching] = useState(null)
 
   // Notice when the church goes live (or ends) without a page refresh.

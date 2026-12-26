@@ -1,21 +1,27 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { qs } from '../api/client'
 import { Empty, ErrorState, Loading, Pagination } from '../components/States'
 import { SONG_TYPES } from '../config'
 import { useApi, useDebounced } from '../hooks/useApi'
-import { useChurch } from './ChurchContext'
+import { ChurchContext } from './ChurchContext'
+
+const platformHymnal = { base: '', api: (path) => `/api/v1/hymnal${path}` }
+
+function useHymnal() {
+  return useContext(ChurchContext) ?? platformHymnal
+}
 
 export function Hymnal() {
-  const { church, api: path, base } = useChurch()
+  const { church, api: path, base } = useHymnal()
   const [params, setParams] = useSearchParams()
-  const { data: books } = useApi(path('/hymnbooks/'), { auth: false })
+  const { data: books } = useApi(path('/hymnbooks/'))
   const bookId = params.get('book') || ''
   const [search, setSearch] = useState('')
   const [type, setType] = useState('')
   const [page, setPage] = useState(1)
   const term = useDebounced(search.trim(), 300)
-  const { data, error, loading, reload } = useApi(path(`/songs/${qs({ book: bookId, search: term, type, page })}`), { auth: false })
+  const { data, error, loading, reload } = useApi(path(`/songs/${qs({ book: bookId, search: term, type, page })}`))
 
   const selectBook = (id) => {
     setPage(1)
@@ -27,8 +33,8 @@ export function Hymnal() {
       <section className="page-hero">
         <div className="container">
           <div className="eyebrow eyebrow--light">Hymn books</div>
-          <h1>Songs, poems &amp; readings</h1>
-          <p className="hero__lead">The hymn books of {church.name}. Search by number, title or any words from the song.</p>
+          <h1>{church ? 'Songs, poems & readings' : 'Hymnal'}</h1>
+          <p className="hero__lead">{church ? `The hymn books of ${church.name}.` : 'Shared hymn books for every church.'} Search by number, title or words from a song.</p>
         </div>
       </section>
 
@@ -91,15 +97,15 @@ export function Hymnal() {
 
 export function SongDetail() {
   const { id } = useParams()
-  const { api: path, base } = useChurch()
-  const { data, error, loading, reload } = useApi(path(`/songs/${encodeURIComponent(id)}/`), { auth: false })
+  const { api: path, base } = useHymnal()
+  const { data, error, loading, reload } = useApi(path(`/songs/${encodeURIComponent(id)}/`))
 
   return (
     <section className="section">
       <div className="container narrow">
         <Link to={`${base}/hymnal`} className="back-link">← Back to hymn books</Link>
         {loading ? <Loading /> : error ? (
-          error.status === 404 ? <Empty>That song isn’t in this church’s hymn books.</Empty> : <ErrorState error={error} onRetry={reload} />
+          error.status === 404 ? <Empty>This song is unavailable in this hymnal.</Empty> : <ErrorState error={error} onRetry={reload} />
         ) : (
           <article className="card card--gold song">
             <div className="song__number">{data.book_title} · No. {data.number}</div>

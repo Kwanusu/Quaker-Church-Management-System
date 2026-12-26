@@ -101,10 +101,15 @@ export async function api(path, { method = 'GET', body, auth = true, signal, ret
   }
 
   if (res.status === 204 || res.status === 205) return null
-  const data = await res.json().catch(() => {
+  // DRF sends an empty 200 for a missing optional resource (e.g. the weekly query).
+  const bodyText = await res.text()
+  if (res.ok && !bodyText) return null
+  let data = null
+  try {
+    data = JSON.parse(bodyText)
+  } catch {
     if (res.ok) throw new ApiError(res.status, 'Unexpected server response. Please check the API configuration.')
-    return null
-  })
+  }
   if (!res.ok) {
     if (res.status === 429) throw new ApiError(429, 'Too many requests. Please wait a little and try again.')
     throw new ApiError(res.status, data)

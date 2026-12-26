@@ -215,15 +215,15 @@ function SharedBooks({ onChanged }) {
   return (
     <div className="card shared-books">
       <h3>Shared hymn books</h3>
-      <p className="muted">Kept up to date by the platform for every church. Switch them on to show them in your hymnal.</p>
+      <p className="muted">Global books are available in every church. You can choose which optional books to include.</p>
       <ul className="manage__list">
         {catalog.map((b) => (
           <li key={b.id}>
             <div><strong>{b.title}</strong><div className="muted">{b.language} · {b.song_count} songs</div></div>
-            <label className="check">
+            {b.is_global ? <span className="badge">Global</span> : <label className="check">
               <input type="checkbox" checked={b.enabled} disabled={busy === b.id} onChange={() => toggle(b)} />
               {b.enabled ? 'On' : 'Off'}
-            </label>
+            </label>}
           </li>
         ))}
       </ul>

@@ -8,7 +8,7 @@ import { useChurch } from './ChurchContext'
 export default function Queries() {
   const { church, api: path } = useChurch()
   const [page, setPage] = useState(1)
-  const { data, error, loading, reload } = useApi(path(`/queries/${qs({ page })}`), { auth: false })
+  const { data, error, loading, reload } = useApi(path(`/queries/${qs({ page })}`))
 
   return (
     <>

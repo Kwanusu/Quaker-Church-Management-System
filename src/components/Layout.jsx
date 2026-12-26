@@ -1,5 +1,5 @@
 import {
-  BookOpen, CirclePlus, House, Landmark, LogIn, LogOut, Menu,
+  BookOpen, CirclePlus, House, Landmark, LogIn, LogOut, Menu, Music,
   PanelLeftClose, PanelLeftOpen, ShieldCheck, X,
 } from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
@@ -149,6 +149,7 @@ export function SiteFooter({ church }) {
           <ul>
             <li><Link to="/">All churches</Link></li>
             <li><Link to="/bible">Bible</Link></li>
+            <li><Link to="/hymnal">Hymnal</Link></li>
           </ul>
         </div>
       </div>
@@ -217,6 +218,7 @@ export default function PlatformLayout() {
         ? { to: '/', label: 'My churches', icon: House, end: true }
         : { to: '/', label: 'Find a church', icon: Landmark, end: true },
       { to: '/bible', label: 'Bible', icon: BookOpen },
+      { to: '/hymnal', label: 'Hymnal', icon: Music },
       ...(hasChurch ? [] : [{ to: '/request-onboarding', label: 'Onboard a church', icon: CirclePlus }]),
     ]
   return (
